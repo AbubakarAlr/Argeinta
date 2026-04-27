@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oportunidad iOS | Tareas Digitales</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #fff1f7, #ffe4ef, #fdf2f8);
+  color: #3b2430;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.bg-animation {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 139, 190, 0.25);
+  animation: float 12s infinite ease-in-out;
+}
+
+.bubble:nth-child(1) {
+  width: 140px;
+  height: 140px;
+  left: 8%;
+  top: 15%;
+}
+
+.bubble:nth-child(2) {
+  width: 90px;
+  height: 90px;
+  right: 12%;
+  top: 25%;
+  animation-delay: 2s;
+}
+
+.bubble:nth-child(3) {
+  width: 180px;
+  height: 180px;
+  left: 20%;
+  bottom: 10%;
+  animation-delay: 4s;
+}
+
+.bubble:nth-child(4) {
+  width: 110px;
+  height: 110px;
+  right: 18%;
+  bottom: 12%;
+  animation-delay: 6s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-35px) scale(1.08);
+  }
+}
+
+/* Header */
+header {
+  padding: 85px 20px 65px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffffffcc;
+  color: #be185d;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 25px rgba(244, 114, 182, 0.18);
+}
+
+header h1 {
+  font-size: 44px;
+  color: #831843;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+header p {
+  max-width: 720px;
+  margin: auto;
+  color: #6b314d;
+  font-size: 18px;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.section-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 182, 213, 0.55);
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 18px 45px rgba(190, 24, 93, 0.12);
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 30px;
+  color: #9d174d;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.subtitle {
+  color: #7a3656;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 30px;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #fff7fb;
+  padding: 25px;
+  border-radius: 22px;
+  border: 1px solid #fbcfe8;
+  box-shadow: 0 10px 25px rgba(236, 72, 153, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(236, 72, 153, 0.16);
+}
+
+.card h3 {
+  color: #be185d;
+  margin-bottom: 10px;
+}
+
+/* Steps */
+.step {
+  background: #fff7fb;
+  border: 1px solid #fbcfe8;
+  padding: 20px 20px 20px 62px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.07);
+}
+
+.step::before {
+  content: attr(data-step);
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ec4899;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* Notice */
+.notice {
+  background: #fff0f6;
+  border: 1px solid #f9a8d4;
+  border-radius: 22px;
+  padding: 25px;
+}
+
+.notice ul {
+  padding-left: 22px;
+}
+
+.notice li {
+  margin-bottom: 10px;
+}
+
+/* Apply */
+.apply {
+  max-width: 1000px;
+  margin: 35px auto 60px;
+  padding: 0 20px;
+}
+
+.apply-box {
+  background: linear-gradient(135deg, #be185d, #ec4899, #f472b6);
+  color: white;
+  text-align: center;
+  padding: 50px 25px;
+  border-radius: 32px;
+  box-shadow: 0 22px 50px rgba(190, 24, 93, 0.28);
+}
+
+.apply-box h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.apply-box p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+  color: #fff7fb;
+}
+
+.apply-btn {
+  display: inline-block;
+  background: white;
+  color: #be185d;
+  padding: 15px 34px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 10px 25px rgba(131, 24, 67, 0.25);
+  transition: 0.3s;
+}
+
+.apply-btn:hover {
+  transform: translateY(-3px);
+  background: #fff0f6;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: #831843;
+  color: #ffe4ef;
+  font-size: 14px;
+}
+
+footer p {
+  margin-bottom: 6px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 70px 16px 45px;
+  }
+
+  header h1 {
+    font-size: 32px;
+  }
+
+  header p {
+    font-size: 16px;
+  }
+
+  .section-card {
+    padding: 25px 18px;
+    border-radius: 22px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .apply-box h2 {
+    font-size: 28px;
+  }
+
+  .apply-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-animation">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+</div>
+
+<header>
+  <div class="badge">Oportunidad online para usuarios iOS</div>
+  <h1>Se necesitan usuarios de iPhone y iPad</h1>
+  <p>
+    Buscamos usuarios responsables para apoyar tareas digitales simples.
+    Lee toda la información antes de enviar tu solicitud.
+  </p>
+</header>
+
+<div class="container">
+
+  <div class="section-card">
+    <h2 class="title">Sobre el trabajo</h2>
+    <p class="subtitle">
+      Las tareas consisten en seguir instrucciones dentro de aplicaciones, revisar contenido y enviar pruebas de finalización.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Dispositivo</h3>
+        <p>iPhone o iPad en buen estado con conexión estable a internet.</p>
+      </div>
+
+      <div class="card">
+        <h3>Tipo de tarea</h3>
+        <p>Actividades simples dentro de apps, revisión de contenido y capturas de prueba.</p>
+      </div>
+
+      <div class="card">
+        <h3>Pago</h3>
+        <p>El pago depende de la tarea disponible y de la verificación correcta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="title">Cómo funciona</h2>
+    <p class="subtitle">Proceso claro y fácil de seguir.</p>
+
+    <div class="step" data-step="1">
+      <strong>Solicitud:</strong> Envía tu país, dispositivo y disponibilidad.
+    </div>
+
+    <div class="step" data-step="2">
+      <strong>Revisión:</strong> Se verifica si cumples con los requisitos.
+    </div>
+
+    <div class="step" data-step="3">
+      <strong>Instrucciones:</strong> Recibes pasos claros para completar la tarea.
+    </div>
+
+    <div class="step" data-step="4">
+      <strong>Entrega:</strong> Envías pruebas de finalización.
+    </div>
+
+    <div class="step" data-step="5">
+      <strong>Pago:</strong> El pago se procesa después de la verificación.
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="title">Requisitos</h2>
+    <p class="subtitle">Antes de aplicar, asegúrate de cumplir con estos puntos.</p>
+
+    <div class="notice">
+      <ul>
+        <li>Debes tener un iPhone o iPad.</li>
+        <li>Debes seguir instrucciones correctamente.</li>
+        <li>Debes contar con internet estable.</li>
+        <li>No se requiere ningún pago para participar.</li>
+        <li>No compartas contraseñas, códigos ni información privada.</li>
+        <li>Solo participa si entiendes la tarea y te sientes cómodo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h2 class="title">Recordatorio importante</h2>
+    <p class="subtitle">
+      Esta oportunidad es para tareas digitales simples. La verificación se realiza antes de procesar cualquier pago.
+    </p>
+
+    <div class="notice">
+      <ul>
+        <li>No se permite enviar pruebas falsas o capturas editadas.</li>
+        <li>El pago depende de la tarea completada y aprobada.</li>
+        <li>Esta página no está afiliada oficialmente con TikTok, Apple o Meta.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<section class="apply">
+  <div class="apply-box">
+    <h2>Enviar solicitud</h2>
+    <p>
+      Después de leer toda la información, puedes enviar tu solicitud con tu país,
+      modelo de dispositivo, versión de iOS y horario disponible.
+    </p>
+
+    <a href="https://t.me/AliDumpzxxx" target="_blank" class="apply-btn">
+      Contactar por Telegram
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Oportunidad iOS</p>
+  <p>No afiliado oficialmente con TikTok, Apple o Meta.</p>
+</footer>
+
+</body>
+</html>
